@@ -5,17 +5,30 @@
 @layer base {
   html {
     color-scheme: dark;
-    background-color: #020617;
-    color: #f8fafc;
+    background-color: #0a0a0a;
+    color: #fafaf9;
     -webkit-tap-highlight-color: transparent;
   }
 
   body {
-    background-color: #020617;
-    color: #f8fafc;
-    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto,
-      'Helvetica Neue', Arial, sans-serif;
+    background-color: #0a0a0a;
+    color: #fafaf9;
+    font-family:
+      var(--font-sans),
+      -apple-system,
+      BlinkMacSystemFont,
+      'Segoe UI',
+      Roboto,
+      'Helvetica Neue',
+      Arial,
+      sans-serif;
+    font-weight: 400;
     overscroll-behavior-y: none;
+  }
+
+  ::selection {
+    background-color: #fc4c02;
+    color: #0a0a0a;
   }
 
   /* Clean mobile numeric inputs without native browser arrows */
@@ -40,4 +53,14 @@
 .no-scrollbar {
   -ms-overflow-style: none;
   scrollbar-width: none;
+}
+
+/* Editorial small-caps eyebrow label, used above every page/section headline */
+.eyebrow {
+  font-family: var(--font-sans), sans-serif;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #fc4c02;
 }

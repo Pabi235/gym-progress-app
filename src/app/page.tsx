@@ -9,7 +9,6 @@ import {
   Trash2,
   LogOut,
   Search,
-  Calendar,
   History,
   ChevronLeft,
   ChevronRight,
@@ -339,40 +338,37 @@ export default function WorkoutPage() {
   return (
     <main className="space-y-4 px-4 pt-4">
       {/* Top Header */}
-      <header className="flex items-center justify-between gap-2">
+      <header className="flex items-start justify-between gap-2 pt-1">
         <div>
-          <h1 className="text-xl font-extrabold tracking-tight text-slate-50">
-            Today&apos;s Workout
-          </h1>
-          <div className="mt-0.5 flex items-center gap-1.5 text-xs text-slate-400">
+          <p className="eyebrow">Today&apos;s Workout</p>
+          <div className="mt-1 flex items-center gap-1">
             <button
               type="button"
               onClick={() => setActiveDate((d) => shiftDateString(d, -1))}
               aria-label="Previous day"
-              className="rounded-md p-0.5 hover:bg-slate-800 hover:text-slate-200"
+              className="rounded-md p-1 -ml-1 text-neutral-600 transition hover:text-neutral-200"
             >
-              <ChevronLeft className="h-3.5 w-3.5" />
+              <ChevronLeft className="h-4 w-4" />
             </button>
-            <Calendar className="h-3.5 w-3.5 text-sky-400" />
-            <span className="font-medium text-slate-300">
+            <h1 className="font-display text-[1.75rem] leading-none tracking-tight text-neutral-50">
               {formatLongDate(activeDate)}
-            </span>
+            </h1>
             <button
               type="button"
               onClick={() => setActiveDate((d) => shiftDateString(d, 1))}
               aria-label="Next day"
-              className="rounded-md p-0.5 hover:bg-slate-800 hover:text-slate-200"
+              className="rounded-md p-1 text-neutral-600 transition hover:text-neutral-200"
             >
-              <ChevronRight className="h-3.5 w-3.5" />
+              <ChevronRight className="h-4 w-4" />
             </button>
           </div>
         </div>
 
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-2 pt-0.5">
           <button
             type="button"
             onClick={() => setIsAddModalOpen(true)}
-            className="inline-flex items-center gap-1 rounded-xl border border-sky-500/40 bg-sky-500/15 px-3 py-2 text-xs font-bold text-sky-300 transition hover:bg-sky-500/25 active:scale-95"
+            className="inline-flex items-center gap-1 rounded-xl border border-brand-500/40 bg-brand-500/10 px-3 py-2 text-xs font-bold text-brand-400 transition hover:bg-brand-500/20 active:scale-95"
           >
             <Plus className="h-4 w-4" />
             Machine
@@ -382,7 +378,7 @@ export default function WorkoutPage() {
             onClick={handleSignOut}
             aria-label="Sign out"
             title="Sign out"
-            className="rounded-xl border border-slate-800 bg-slate-900 p-2 text-slate-400 transition hover:text-slate-100"
+            className="rounded-xl border border-neutral-800 bg-neutral-900 p-2 text-neutral-400 transition hover:text-neutral-100"
           >
             <LogOut className="h-4 w-4" />
           </button>
@@ -399,8 +395,8 @@ export default function WorkoutPage() {
             className={cn(
               'shrink-0 rounded-full border px-3 py-1 text-xs font-semibold transition',
               selectedCategory === cat
-                ? 'border-sky-400 bg-sky-500 text-slate-950'
-                : 'border-slate-800 bg-slate-900 text-slate-300 hover:border-slate-700'
+                ? 'border-brand-400 bg-brand-500 text-neutral-950'
+                : 'border-neutral-800 bg-neutral-900 text-neutral-300 hover:border-neutral-700'
             )}
           >
             {cat}
@@ -409,26 +405,26 @@ export default function WorkoutPage() {
       </div>
 
       {/* Exercise Search + Dropdown Selector */}
-      <section className="space-y-2 rounded-2xl border border-slate-800 bg-slate-900/70 p-3.5">
+      <section className="space-y-2 rounded-2xl border border-neutral-800 bg-neutral-900/70 p-3.5">
         <div className="relative">
-          <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-500" />
+          <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-neutral-500" />
           <input
             type="text"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Quick filter 31+ exercises..."
-            className="w-full rounded-xl border border-slate-800 bg-slate-950 py-2 pl-9 pr-3 text-xs text-slate-100 placeholder-slate-500 focus:border-sky-500 focus:outline-none"
+            className="w-full rounded-xl border border-neutral-800 bg-neutral-950 py-2 pl-9 pr-3 text-xs text-neutral-100 placeholder-neutral-500 focus:border-brand-500 focus:outline-none"
           />
         </div>
 
         {loadingExercises ? (
-          <div className="h-11 animate-pulse rounded-xl bg-slate-800" />
+          <div className="h-11 animate-pulse rounded-xl bg-neutral-800" />
         ) : (
           <select
             aria-label="Select exercise"
             value={selectedExerciseId}
             onChange={(e) => setSelectedExerciseId(e.target.value)}
-            className="w-full rounded-xl border border-slate-700 bg-slate-950 px-3 py-3 text-sm font-semibold text-slate-50 focus:border-sky-500 focus:outline-none"
+            className="w-full rounded-xl border border-neutral-700 bg-neutral-950 px-3 py-3 text-sm font-semibold text-neutral-50 focus:border-brand-500 focus:outline-none"
           >
             {filteredExercises.length === 0 ? (
               <option value="">No matching exercises</option>
@@ -463,14 +459,14 @@ export default function WorkoutPage() {
       {/* Last Session Reference Pill */}
       {sessionContext?.previousSessionDate &&
         sessionContext.previousSessionSets.length > 0 && (
-          <div className="flex items-center justify-between gap-2 rounded-xl border border-slate-800/80 bg-slate-900/50 px-3.5 py-2 text-xs">
-            <div className="flex items-center gap-1.5 text-slate-400">
-              <History className="h-3.5 w-3.5 text-slate-500" />
+          <div className="flex items-center justify-between gap-2 rounded-xl border border-neutral-800/80 bg-neutral-900/50 px-3.5 py-2 text-xs">
+            <div className="flex items-center gap-1.5 text-neutral-400">
+              <History className="h-3.5 w-3.5 text-neutral-500" />
               <span>
                 Last ({formatShortDate(sessionContext.previousSessionDate)}):
               </span>
             </div>
-            <span className="font-mono font-semibold text-slate-200">
+            <span className="font-mono font-semibold text-neutral-200">
               {sessionContext.previousSessionSets
                 .map((s) =>
                   Number(s.weight_kg) > 0
@@ -486,13 +482,13 @@ export default function WorkoutPage() {
       {selectedExercise && (
         <form
           onSubmit={handleLogSet}
-          className="space-y-4 rounded-2xl border border-slate-800 bg-slate-900 p-4 shadow-lg"
+          className="space-y-4 rounded-2xl border border-neutral-800 bg-neutral-900 p-4 shadow-lg"
         >
           <div className="flex items-center justify-between">
-            <span className="text-xs font-bold uppercase tracking-wider text-sky-400">
+            <span className="text-xs font-bold uppercase tracking-wider text-brand-400">
               Set {nextSetNumber} of {selectedExercise.target_sets}
             </span>
-            <span className="text-[11px] text-slate-400">
+            <span className="text-[11px] text-neutral-400">
               Goal: {selectedExercise.target_sets} ×{' '}
               {selectedExercise.min_target_reps}–
               {selectedExercise.max_target_reps} {unitShort}
@@ -502,8 +498,8 @@ export default function WorkoutPage() {
           {/* Weight & Reps Big Thumb Steppers */}
           <div className="grid grid-cols-2 gap-3">
             {/* Weight Control */}
-            <div className="rounded-2xl border border-slate-800 bg-slate-950 p-3">
-              <label className="block text-center text-[11px] font-semibold uppercase tracking-wide text-slate-400">
+            <div className="rounded-2xl border border-neutral-800 bg-neutral-950 p-3">
+              <label className="block text-center text-[11px] font-semibold uppercase tracking-wide text-neutral-400">
                 Weight (kg)
               </label>
               <div className="mt-2 flex items-center justify-between gap-1">
@@ -511,7 +507,7 @@ export default function WorkoutPage() {
                   type="button"
                   onClick={() => handleStepWeight(-1)}
                   aria-label={`Decrease weight by ${weightStepLabel} kg`}
-                  className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-slate-800 text-slate-200 active:scale-95"
+                  className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-neutral-800 text-neutral-200 active:scale-95"
                 >
                   <Minus className="h-4 w-4" />
                 </button>
@@ -522,25 +518,25 @@ export default function WorkoutPage() {
                   min="0"
                   value={weightInput}
                   onChange={(e) => setWeightInput(e.target.value)}
-                  className="w-full bg-transparent text-center text-xl font-extrabold text-slate-50 focus:outline-none"
+                  className="w-full bg-transparent text-center text-xl font-extrabold text-neutral-50 focus:outline-none"
                 />
                 <button
                   type="button"
                   onClick={() => handleStepWeight(1)}
                   aria-label={`Increase weight by ${weightStepLabel} kg`}
-                  className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-slate-800 text-slate-200 active:scale-95"
+                  className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-neutral-800 text-neutral-200 active:scale-95"
                 >
                   <Plus className="h-4 w-4" />
                 </button>
               </div>
-              <p className="mt-1 text-center text-[10px] text-slate-500">
+              <p className="mt-1 text-center text-[10px] text-neutral-500">
                 ±{weightStepLabel} kg
               </p>
             </div>
 
             {/* Reps / Seconds Control */}
-            <div className="rounded-2xl border border-slate-800 bg-slate-950 p-3">
-              <label className="block text-center text-[11px] font-semibold uppercase tracking-wide text-slate-400">
+            <div className="rounded-2xl border border-neutral-800 bg-neutral-950 p-3">
+              <label className="block text-center text-[11px] font-semibold uppercase tracking-wide text-neutral-400">
                 {isTimed ? 'Seconds' : 'Reps'}
               </label>
               <div className="mt-2 flex items-center justify-between gap-1">
@@ -548,7 +544,7 @@ export default function WorkoutPage() {
                   type="button"
                   onClick={() => handleStepReps(-1)}
                   aria-label="Decrease reps"
-                  className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-slate-800 text-slate-200 active:scale-95"
+                  className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-neutral-800 text-neutral-200 active:scale-95"
                 >
                   <Minus className="h-4 w-4" />
                 </button>
@@ -558,18 +554,18 @@ export default function WorkoutPage() {
                   min="0"
                   value={repsInput}
                   onChange={(e) => setRepsInput(e.target.value)}
-                  className="w-full bg-transparent text-center text-xl font-extrabold text-slate-50 focus:outline-none"
+                  className="w-full bg-transparent text-center text-xl font-extrabold text-neutral-50 focus:outline-none"
                 />
                 <button
                   type="button"
                   onClick={() => handleStepReps(1)}
                   aria-label="Increase reps"
-                  className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-slate-800 text-slate-200 active:scale-95"
+                  className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-neutral-800 text-neutral-200 active:scale-95"
                 >
                   <Plus className="h-4 w-4" />
                 </button>
               </div>
-              <p className="mt-1 text-center text-[10px] text-slate-500">
+              <p className="mt-1 text-center text-[10px] text-neutral-500">
                 ±{isTimed ? '5 sec' : '1 rep'}
               </p>
             </div>
@@ -578,13 +574,13 @@ export default function WorkoutPage() {
           {/* RIR Quick Chips */}
           <div>
             <div className="mb-1.5 flex items-center justify-between text-[11px]">
-              <span className="font-semibold uppercase tracking-wide text-slate-400">
+              <span className="font-semibold uppercase tracking-wide text-neutral-400">
                 RIR (Reps in Reserve)
               </span>
               <button
                 type="button"
                 onClick={() => setRirInput(null)}
-                className="text-slate-500 hover:text-slate-300"
+                className="text-neutral-500 hover:text-neutral-300"
               >
                 {rirInput !== null ? 'Clear' : 'Optional'}
               </button>
@@ -598,8 +594,8 @@ export default function WorkoutPage() {
                   className={cn(
                     'rounded-xl border py-2 text-xs font-bold transition active:scale-95',
                     rirInput === val
-                      ? 'border-sky-400 bg-sky-500/20 text-sky-300'
-                      : 'border-slate-800 bg-slate-950 text-slate-400 hover:text-slate-200'
+                      ? 'border-brand-400 bg-brand-500/20 text-brand-300'
+                      : 'border-neutral-800 bg-neutral-950 text-neutral-400 hover:text-neutral-200'
                   )}
                 >
                   {val}
@@ -614,7 +610,7 @@ export default function WorkoutPage() {
             value={notesInput}
             onChange={(e) => setNotesInput(e.target.value)}
             placeholder="Optional note (e.g. clean form, pause at bottom)..."
-            className="w-full rounded-xl border border-slate-800 bg-slate-950 px-3.5 py-2.5 text-xs text-slate-100 placeholder-slate-500 focus:border-sky-500 focus:outline-none"
+            className="w-full rounded-xl border border-neutral-800 bg-neutral-950 px-3.5 py-2.5 text-xs text-neutral-100 placeholder-neutral-500 focus:border-brand-500 focus:outline-none"
           />
 
           {error && (
@@ -626,7 +622,7 @@ export default function WorkoutPage() {
           <button
             type="submit"
             disabled={submitting}
-            className="flex w-full items-center justify-center gap-2 rounded-2xl bg-sky-500 py-3.5 text-sm font-extrabold text-slate-950 shadow-lg shadow-sky-500/20 transition hover:bg-sky-400 active:scale-[0.98] disabled:opacity-50"
+            className="flex w-full items-center justify-center gap-2 rounded-2xl bg-brand-500 py-3.5 text-sm font-extrabold text-neutral-950 shadow-lg shadow-brand-500/20 transition hover:bg-brand-400 active:scale-[0.98] disabled:opacity-50"
           >
             <Check className="h-5 w-5 stroke-[2.5]" />
             {submitting
@@ -643,16 +639,16 @@ export default function WorkoutPage() {
       {selectedExercise && (
         <section className="space-y-2">
           <div className="flex items-center justify-between px-1">
-            <h3 className="text-xs font-bold uppercase tracking-wider text-slate-400">
+            <h3 className="text-xs font-bold uppercase tracking-wider text-neutral-400">
               {selectedExercise.name} — Logged ({todaySetsForExercise.length})
             </h3>
             {loadingSets && (
-              <span className="text-[11px] text-slate-500">Syncing...</span>
+              <span className="text-[11px] text-neutral-500">Syncing...</span>
             )}
           </div>
 
           {todaySetsForExercise.length === 0 ? (
-            <p className="rounded-2xl border border-dashed border-slate-800 py-5 text-center text-xs text-slate-500">
+            <p className="rounded-2xl border border-dashed border-neutral-800 py-5 text-center text-xs text-neutral-500">
               No sets logged for this exercise on {formatShortDate(activeDate)}.
             </p>
           ) : (
@@ -660,19 +656,19 @@ export default function WorkoutPage() {
               {todaySetsForExercise.map((set) => (
                 <li
                   key={set.id}
-                  className="flex items-center justify-between rounded-2xl border border-slate-800 bg-slate-900/80 px-3.5 py-2.5"
+                  className="flex items-center justify-between rounded-2xl border border-neutral-800 bg-neutral-900/80 px-3.5 py-2.5"
                 >
                   <div className="flex items-center gap-3">
-                    <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-sky-500/15 text-xs font-bold text-sky-300">
+                    <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-brand-500/15 text-xs font-bold text-brand-300">
                       {set.set_number}
                     </span>
                     <div>
-                      <p className="text-sm font-bold text-slate-100">
+                      <p className="text-sm font-bold text-neutral-100">
                         {Number(set.weight_kg) > 0
                           ? `${Number(set.weight_kg)} kg × ${set.reps_or_secs} ${unitShort}`
                           : `${set.reps_or_secs} ${unitShort}`}
                       </p>
-                      <p className="text-[11px] text-slate-400">
+                      <p className="text-[11px] text-neutral-400">
                         {set.rir !== null ? `RIR ${set.rir}` : 'No RIR'}
                         {set.notes ? ` · ${set.notes}` : ''}
                       </p>
@@ -682,7 +678,7 @@ export default function WorkoutPage() {
                     type="button"
                     onClick={() => handleDeleteSet(set.id)}
                     aria-label={`Delete set ${set.set_number}`}
-                    className="rounded-lg p-2 text-slate-500 transition hover:bg-rose-500/10 hover:text-rose-400"
+                    className="rounded-lg p-2 text-neutral-500 transition hover:bg-rose-500/10 hover:text-rose-400"
                   >
                     <Trash2 className="h-4 w-4" />
                   </button>
@@ -696,10 +692,10 @@ export default function WorkoutPage() {
       {/* Full Day Workout Log Summary */}
       {allTodaySets.length > 0 && (
         <section className="space-y-2 pt-2">
-          <h3 className="px-1 text-xs font-bold uppercase tracking-wider text-slate-400">
+          <h3 className="px-1 text-xs font-bold uppercase tracking-wider text-neutral-400">
             Full Session Log ({allTodaySets.length} sets total)
           </h3>
-          <div className="divide-y divide-slate-800/80 rounded-2xl border border-slate-800 bg-slate-900/50">
+          <div className="divide-y divide-neutral-800/80 rounded-2xl border border-neutral-800 bg-neutral-900/50">
             {allTodaySets.map((set) => {
               const exName = set.exercises?.name ?? 'Exercise';
               const unit =
@@ -714,12 +710,12 @@ export default function WorkoutPage() {
                   <button
                     type="button"
                     onClick={() => setSelectedExerciseId(set.exercise_id)}
-                    className="truncate text-left font-medium text-slate-200 hover:text-sky-300"
+                    className="truncate text-left font-medium text-neutral-200 hover:text-brand-300"
                   >
                     {exName}{' '}
-                    <span className="text-slate-500">· S{set.set_number}</span>
+                    <span className="text-neutral-500">· S{set.set_number}</span>
                   </button>
-                  <span className="shrink-0 font-mono font-semibold text-slate-300">
+                  <span className="shrink-0 font-mono font-semibold text-neutral-300">
                     {Number(set.weight_kg) > 0
                       ? `${Number(set.weight_kg)}kg × `
                       : ''}

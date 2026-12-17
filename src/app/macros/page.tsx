@@ -210,7 +210,7 @@ export default function MacrosPage() {
       value: totals.kcal,
       target: targets.kcal_target,
       unit: 'kcal',
-      barColor: 'bg-sky-400',
+      barColor: 'bg-brand-400',
     },
     {
       label: 'Protein',
@@ -245,30 +245,28 @@ export default function MacrosPage() {
   return (
     <main className="space-y-4 px-4 pt-4">
       {/* Header */}
-      <header className="flex items-center justify-between gap-2">
+      <header className="flex items-start justify-between gap-2 pt-1">
         <div>
-          <h1 className="text-xl font-extrabold tracking-tight text-slate-50">
-            AI Macros
-          </h1>
-          <div className="mt-0.5 flex items-center gap-1.5 text-xs text-slate-400">
+          <p className="eyebrow">AI Macros</p>
+          <div className="mt-1 flex items-center gap-1">
             <button
               type="button"
               onClick={() => setActiveDate((d) => shiftDateString(d, -1))}
               aria-label="Previous day"
-              className="rounded-md p-0.5 hover:bg-slate-800 hover:text-slate-200"
+              className="rounded-md p-1 -ml-1 text-neutral-600 transition hover:text-neutral-200"
             >
-              <ChevronLeft className="h-3.5 w-3.5" />
+              <ChevronLeft className="h-4 w-4" />
             </button>
-            <span className="font-medium text-slate-300">
+            <h1 className="font-display text-[1.75rem] leading-none tracking-tight text-neutral-50">
               {formatLongDate(activeDate)}
-            </span>
+            </h1>
             <button
               type="button"
               onClick={() => setActiveDate((d) => shiftDateString(d, 1))}
               aria-label="Next day"
-              className="rounded-md p-0.5 hover:bg-slate-800 hover:text-slate-200"
+              className="rounded-md p-1 text-neutral-600 transition hover:text-neutral-200"
             >
-              <ChevronRight className="h-3.5 w-3.5" />
+              <ChevronRight className="h-4 w-4" />
             </button>
           </div>
         </div>
@@ -279,7 +277,7 @@ export default function MacrosPage() {
             setTargetDraft(targets);
             setEditingTargets(true);
           }}
-          className="inline-flex items-center gap-1.5 rounded-xl border border-slate-800 bg-slate-900 px-3 py-2 text-xs font-semibold text-slate-300 transition hover:text-slate-100"
+          className="mt-0.5 inline-flex items-center gap-1.5 rounded-xl border border-neutral-800 bg-neutral-900 px-3 py-2 text-xs font-semibold text-neutral-300 transition hover:text-neutral-100"
         >
           <SlidersHorizontal className="h-3.5 w-3.5" />
           Targets
@@ -287,7 +285,7 @@ export default function MacrosPage() {
       </header>
 
       {/* Daily Progress Bars */}
-      <section className="space-y-3 rounded-2xl border border-slate-800 bg-slate-900 p-4">
+      <section className="space-y-3 rounded-2xl border border-neutral-800 bg-neutral-900 p-4">
         {macroRows.map((row) => {
           const pct =
             row.target > 0
@@ -297,13 +295,13 @@ export default function MacrosPage() {
           return (
             <div key={row.label} className="space-y-1">
               <div className="flex items-baseline justify-between text-xs">
-                <span className="font-semibold text-slate-200">
+                <span className="font-semibold text-neutral-200">
                   {row.label}
                 </span>
-                <span className="font-mono text-slate-300">
-                  <strong className="text-slate-50">{row.value}</strong> /{' '}
+                <span className="font-mono text-neutral-300">
+                  <strong className="text-neutral-50">{row.value}</strong> /{' '}
                   {row.target} {row.unit}{' '}
-                  <span className="text-[10px] text-slate-500">
+                  <span className="text-[10px] text-neutral-500">
                     (
                     {remaining >= 0
                       ? `${remaining} left`
@@ -312,7 +310,7 @@ export default function MacrosPage() {
                   </span>
                 </span>
               </div>
-              <div className="h-2 w-full overflow-hidden rounded-full bg-slate-800">
+              <div className="h-2 w-full overflow-hidden rounded-full bg-neutral-800">
                 <div
                   className={cn(
                     'h-full rounded-full transition-all duration-300',
@@ -329,21 +327,21 @@ export default function MacrosPage() {
       {/* Meal Logger Form */}
       <form
         onSubmit={handleSubmitMeal}
-        className="space-y-3 rounded-2xl border border-slate-800 bg-slate-900 p-4"
+        className="space-y-3 rounded-2xl border border-neutral-800 bg-neutral-900 p-4"
       >
         <div className="flex items-center justify-between gap-2">
-          <span className="text-xs font-bold uppercase tracking-wider text-slate-300">
+          <span className="text-xs font-bold uppercase tracking-wider text-neutral-300">
             Log a Meal
           </span>
-          <div className="inline-flex rounded-lg border border-slate-800 bg-slate-950 p-0.5 text-[11px] font-semibold">
+          <div className="inline-flex rounded-lg border border-neutral-800 bg-neutral-950 p-0.5 text-[11px] font-semibold">
             <button
               type="button"
               onClick={() => setEntryMode('ai')}
               className={cn(
                 'rounded-md px-2.5 py-1 transition',
                 entryMode === 'ai'
-                  ? 'bg-sky-500 text-slate-950'
-                  : 'text-slate-400'
+                  ? 'bg-brand-500 text-neutral-950'
+                  : 'text-neutral-400'
               )}
             >
               Gemini AI
@@ -354,8 +352,8 @@ export default function MacrosPage() {
               className={cn(
                 'rounded-md px-2.5 py-1 transition',
                 entryMode === 'manual'
-                  ? 'bg-sky-500 text-slate-950'
-                  : 'text-slate-400'
+                  ? 'bg-brand-500 text-neutral-950'
+                  : 'text-neutral-400'
               )}
             >
               Manual
@@ -373,8 +371,8 @@ export default function MacrosPage() {
               className={cn(
                 'shrink-0 rounded-full border px-3 py-1 text-xs font-semibold transition',
                 mealType === type
-                  ? 'border-sky-400 bg-sky-500/20 text-sky-300'
-                  : 'border-slate-800 bg-slate-950 text-slate-400'
+                  ? 'border-brand-400 bg-brand-500/20 text-brand-300'
+                  : 'border-neutral-800 bg-neutral-950 text-neutral-400'
               )}
             >
               {type}
@@ -387,7 +385,7 @@ export default function MacrosPage() {
           value={description}
           onChange={(e) => setDescription(e.target.value)}
           placeholder="e.g. 200g grilled chicken breast, 150g cooked rice, 1 tbsp olive oil, broccoli"
-          className="w-full resize-none rounded-xl border border-slate-800 bg-slate-950 p-3 text-sm text-slate-100 placeholder-slate-500 focus:border-sky-500 focus:outline-none"
+          className="w-full resize-none rounded-xl border border-neutral-800 bg-neutral-950 p-3 text-sm text-neutral-100 placeholder-neutral-500 focus:border-brand-500 focus:outline-none"
         />
 
         {entryMode === 'manual' && (
@@ -400,7 +398,7 @@ export default function MacrosPage() {
               { label: 'Fib (g)', value: manualFiber, set: setManualFiber },
             ].map((field) => (
               <div key={field.label}>
-                <label className="mb-1 block text-center text-[10px] font-medium text-slate-400">
+                <label className="mb-1 block text-center text-[10px] font-medium text-neutral-400">
                   {field.label}
                 </label>
                 <input
@@ -410,7 +408,7 @@ export default function MacrosPage() {
                   step="0.1"
                   value={field.value}
                   onChange={(e) => field.set(e.target.value)}
-                  className="w-full rounded-lg border border-slate-800 bg-slate-950 px-1.5 py-2 text-center text-xs font-semibold text-slate-100 focus:border-sky-500 focus:outline-none"
+                  className="w-full rounded-lg border border-neutral-800 bg-neutral-950 px-1.5 py-2 text-center text-xs font-semibold text-neutral-100 focus:border-brand-500 focus:outline-none"
                 />
               </div>
             ))}
@@ -426,7 +424,7 @@ export default function MacrosPage() {
         <button
           type="submit"
           disabled={submitting}
-          className="flex w-full items-center justify-center gap-2 rounded-2xl bg-sky-500 py-3.5 text-sm font-extrabold text-slate-950 shadow-lg shadow-sky-500/20 transition hover:bg-sky-400 active:scale-[0.98] disabled:opacity-50"
+          className="flex w-full items-center justify-center gap-2 rounded-2xl bg-brand-500 py-3.5 text-sm font-extrabold text-neutral-950 shadow-lg shadow-brand-500/20 transition hover:bg-brand-400 active:scale-[0.98] disabled:opacity-50"
         >
           {entryMode === 'ai' ? (
             <>
@@ -444,14 +442,14 @@ export default function MacrosPage() {
 
       {/* Logged Meals List */}
       <section className="space-y-2">
-        <h2 className="px-1 text-xs font-bold uppercase tracking-wider text-slate-400">
+        <h2 className="px-1 text-xs font-bold uppercase tracking-wider text-neutral-400">
           Meals Logged ({meals.length})
         </h2>
 
         {loading ? (
-          <div className="h-24 animate-pulse rounded-2xl bg-slate-900" />
+          <div className="h-24 animate-pulse rounded-2xl bg-neutral-900" />
         ) : meals.length === 0 ? (
-          <p className="rounded-2xl border border-dashed border-slate-800 py-6 text-center text-xs text-slate-500">
+          <p className="rounded-2xl border border-dashed border-neutral-800 py-6 text-center text-xs text-neutral-500">
             No meals logged for {formatLongDate(activeDate)}.
           </p>
         ) : (
@@ -459,14 +457,14 @@ export default function MacrosPage() {
             {meals.map((meal) => (
               <li
                 key={meal.id}
-                className="rounded-2xl border border-slate-800 bg-slate-900/80 p-3.5"
+                className="rounded-2xl border border-neutral-800 bg-neutral-900/80 p-3.5"
               >
                 <div className="flex items-start justify-between gap-2">
                   <div>
-                    <span className="inline-block rounded-md bg-sky-500/15 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-sky-300">
+                    <span className="inline-block rounded-md bg-brand-500/15 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-brand-300">
                       {meal.meal_type}
                     </span>
-                    <p className="mt-1.5 text-sm font-medium leading-snug text-slate-100">
+                    <p className="mt-1.5 text-sm font-medium leading-snug text-neutral-100">
                       {meal.description}
                     </p>
                   </div>
@@ -474,26 +472,26 @@ export default function MacrosPage() {
                     type="button"
                     onClick={() => handleDeleteMeal(meal.id)}
                     aria-label="Delete meal"
-                    className="rounded-lg p-1.5 text-slate-500 hover:bg-rose-500/10 hover:text-rose-400"
+                    className="rounded-lg p-1.5 text-neutral-500 hover:bg-rose-500/10 hover:text-rose-400"
                   >
                     <Trash2 className="h-4 w-4" />
                   </button>
                 </div>
 
                 <div className="mt-3 flex flex-wrap gap-1.5 font-mono text-[11px]">
-                  <span className="rounded-lg bg-slate-950 px-2 py-1 font-bold text-sky-300">
+                  <span className="rounded-lg bg-neutral-950 px-2 py-1 font-bold text-brand-300">
                     {meal.kcal} kcal
                   </span>
-                  <span className="rounded-lg bg-slate-950 px-2 py-1 text-emerald-300">
+                  <span className="rounded-lg bg-neutral-950 px-2 py-1 text-emerald-300">
                     P {Number(meal.protein_g)}g
                   </span>
-                  <span className="rounded-lg bg-slate-950 px-2 py-1 text-amber-300">
+                  <span className="rounded-lg bg-neutral-950 px-2 py-1 text-amber-300">
                     C {Number(meal.carbs_g)}g
                   </span>
-                  <span className="rounded-lg bg-slate-950 px-2 py-1 text-rose-300">
+                  <span className="rounded-lg bg-neutral-950 px-2 py-1 text-rose-300">
                     F {Number(meal.fats_g)}g
                   </span>
-                  <span className="rounded-lg bg-slate-950 px-2 py-1 text-violet-300">
+                  <span className="rounded-lg bg-neutral-950 px-2 py-1 text-violet-300">
                     Fib {Number(meal.fiber_g)}g
                   </span>
                 </div>
@@ -506,19 +504,19 @@ export default function MacrosPage() {
       {/* Edit Macro Targets Modal */}
       {editingTargets && (
         <div
-          className="fixed inset-0 z-50 flex items-end justify-center bg-slate-950/80 backdrop-blur-sm sm:items-center sm:p-4"
+          className="fixed inset-0 z-50 flex items-end justify-center bg-neutral-950/80 backdrop-blur-sm sm:items-center sm:p-4"
           role="dialog"
           aria-modal="true"
         >
-          <div className="w-full max-w-lg rounded-t-3xl border border-slate-800 bg-slate-900 p-5 sm:rounded-3xl">
+          <div className="w-full max-w-lg rounded-t-3xl border border-neutral-800 bg-neutral-900 p-5 sm:rounded-3xl">
             <div className="flex items-center justify-between">
-              <h2 className="text-base font-bold text-slate-50">
+              <h2 className="font-display text-lg text-neutral-50">
                 Daily Macro Targets
               </h2>
               <button
                 type="button"
                 onClick={() => setEditingTargets(false)}
-                className="rounded-full p-2 text-slate-400 hover:bg-slate-800"
+                className="rounded-full p-2 text-neutral-400 hover:bg-neutral-800"
               >
                 <X className="h-4 w-4" />
               </button>
@@ -538,7 +536,7 @@ export default function MacrosPage() {
                   key={key}
                   className="flex items-center justify-between gap-4"
                 >
-                  <label className="text-xs font-medium text-slate-300">
+                  <label className="text-xs font-medium text-neutral-300">
                     {label}
                   </label>
                   <input
@@ -552,7 +550,7 @@ export default function MacrosPage() {
                         [key]: Number(e.target.value) || 0,
                       }))
                     }
-                    className="w-28 rounded-xl border border-slate-700 bg-slate-950 px-3 py-2 text-right text-sm font-bold text-slate-100 focus:border-sky-500 focus:outline-none"
+                    className="w-28 rounded-xl border border-neutral-700 bg-neutral-950 px-3 py-2 text-right text-sm font-bold text-neutral-100 focus:border-brand-500 focus:outline-none"
                   />
                 </div>
               ))}
@@ -560,7 +558,7 @@ export default function MacrosPage() {
               <button
                 type="submit"
                 disabled={savingTargets}
-                className="mt-2 w-full rounded-2xl bg-sky-500 py-3 text-sm font-bold text-slate-950 hover:bg-sky-400 disabled:opacity-50"
+                className="mt-2 w-full rounded-2xl bg-brand-500 py-3 text-sm font-bold text-neutral-950 hover:bg-brand-400 disabled:opacity-50"
               >
                 {savingTargets ? 'Saving...' : 'Save Targets'}
               </button>

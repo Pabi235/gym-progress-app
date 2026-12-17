@@ -48,16 +48,17 @@ function LoginContent() {
   };
 
   return (
-    <main className="flex min-h-dvh flex-col items-center justify-center px-5 py-10">
-      <div className="w-full max-w-sm space-y-6 rounded-3xl border border-slate-800 bg-slate-900/90 p-7 shadow-2xl">
+    <main className="flex min-h-dvh flex-col items-center justify-center bg-black px-5 py-10">
+      <div className="w-full max-w-sm space-y-6 rounded-3xl border border-neutral-800/80 bg-neutral-950 p-7 shadow-2xl">
         <div className="flex flex-col items-center text-center">
-          <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-sky-500/15 text-sky-400 ring-1 ring-sky-500/30">
-            <Dumbbell className="h-7 w-7" />
+          <div className="flex h-14 w-14 items-center justify-center rounded-full bg-brand-500 text-neutral-950">
+            <Dumbbell className="h-7 w-7" strokeWidth={2.25} />
           </div>
-          <h1 className="mt-4 text-2xl font-extrabold tracking-tight text-slate-50">
+          <p className="eyebrow mt-5">Progressive Overload</p>
+          <h1 className="mt-1.5 font-display text-4xl italic tracking-tight text-neutral-50">
             Gym Overload
           </h1>
-          <p className="mt-1.5 text-sm text-slate-400">
+          <p className="mt-2.5 text-sm font-light text-neutral-400">
             Fast progressive overload, AI macros, and body weight tracking.
           </p>
         </div>
@@ -69,8 +70,8 @@ function LoginContent() {
               <span>Supabase Credentials Needed</span>
             </div>
             <p className="mt-1 leading-relaxed text-amber-200/90">
-              Your <code className="rounded bg-slate-950 px-1 py-0.5">.env.local</code> still has placeholder values. Fill in your Supabase URL, Anon Key, and Gemini API Key, then restart{' '}
-              <code className="rounded bg-slate-950 px-1 py-0.5">npm run dev</code>.
+              Your <code className="rounded bg-neutral-950 px-1 py-0.5">.env.local</code> still has placeholder values. Fill in your Supabase URL, Anon Key, and Gemini API Key, then restart{' '}
+              <code className="rounded bg-neutral-950 px-1 py-0.5">npm run dev</code>.
             </p>
           </div>
         )}
@@ -85,7 +86,7 @@ function LoginContent() {
           type="button"
           onClick={handleGoogleLogin}
           disabled={loading}
-          className="flex w-full items-center justify-center gap-3 rounded-2xl bg-slate-50 px-4 py-3.5 text-sm font-bold text-slate-950 shadow-lg transition hover:bg-white active:scale-[0.98] disabled:opacity-60"
+          className="flex w-full items-center justify-center gap-3 rounded-2xl bg-neutral-50 px-4 py-3.5 text-sm font-bold text-neutral-950 shadow-lg transition hover:bg-white active:scale-[0.98] disabled:opacity-60"
         >
           <svg className="h-5 w-5" viewBox="0 0 24 24" aria-hidden="true">
             <path
@@ -108,7 +109,7 @@ function LoginContent() {
           {loading ? 'Redirecting to Google...' : 'Sign in with Google'}
         </button>
 
-        <div className="flex items-center justify-center gap-1.5 text-[11px] text-slate-500">
+        <div className="flex items-center justify-center gap-1.5 text-[11px] text-neutral-500">
           <ShieldCheck className="h-3.5 w-3.5 text-emerald-500" />
           <span>Protected by single-user Supabase RLS</span>
         </div>
@@ -121,7 +122,7 @@ export default function LoginPage() {
   return (
     <Suspense
       fallback={
-        <main className="flex min-h-dvh items-center justify-center text-sm text-slate-400">
+        <main className="flex min-h-dvh items-center justify-center text-sm text-neutral-400">
           Loading...
         </main>
       }

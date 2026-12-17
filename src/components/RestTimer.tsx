@@ -38,10 +38,10 @@ export function RestTimer() {
       : 0;
 
   return (
-    <div className="rounded-2xl border border-slate-800 bg-slate-900/70 p-3">
+    <div className="rounded-2xl border border-neutral-800 bg-neutral-900/70 p-3">
       <div className="flex items-center justify-between gap-2">
-        <div className="flex items-center gap-2 text-xs font-semibold text-slate-300">
-          <Timer className="h-4 w-4 text-sky-400" />
+        <div className="flex items-center gap-2 text-xs font-semibold text-neutral-300">
+          <Timer className="h-4 w-4 text-brand-400" />
           <span>Rest Timer</span>
         </div>
 
@@ -52,7 +52,7 @@ export function RestTimer() {
                 key={sec}
                 type="button"
                 onClick={() => startTimer(sec)}
-                className="rounded-lg border border-slate-700 bg-slate-950 px-2.5 py-1 text-xs font-semibold text-slate-200 transition hover:border-sky-500/60 hover:text-sky-300 active:scale-95"
+                className="rounded-lg border border-neutral-700 bg-neutral-950 px-2.5 py-1 text-xs font-semibold text-neutral-200 transition hover:border-brand-500/60 hover:text-brand-300 active:scale-95"
               >
                 {sec}s
               </button>
@@ -63,7 +63,7 @@ export function RestTimer() {
             <span
               className={cn(
                 'font-mono text-base font-bold tabular-nums',
-                secondsLeft === 0 ? 'text-emerald-400' : 'text-sky-300'
+                secondsLeft === 0 ? 'text-emerald-400' : 'text-brand-300'
               )}
             >
               {secondsLeft === 0 ? 'GO!' : formatTime(secondsLeft)}
@@ -72,7 +72,7 @@ export function RestTimer() {
               type="button"
               onClick={() => startTimer(totalSeconds)}
               aria-label="Restart timer"
-              className="rounded-lg bg-slate-800 p-1.5 text-slate-300 hover:bg-slate-700"
+              className="rounded-lg bg-neutral-800 p-1.5 text-neutral-300 hover:bg-neutral-700"
             >
               <RotateCcw className="h-3.5 w-3.5" />
             </button>
@@ -80,7 +80,7 @@ export function RestTimer() {
               type="button"
               onClick={() => setSecondsLeft(null)}
               aria-label="Dismiss timer"
-              className="rounded-lg bg-slate-800 p-1.5 text-slate-300 hover:bg-slate-700"
+              className="rounded-lg bg-neutral-800 p-1.5 text-neutral-300 hover:bg-neutral-700"
             >
               <X className="h-3.5 w-3.5" />
             </button>
@@ -89,11 +89,11 @@ export function RestTimer() {
       </div>
 
       {secondsLeft !== null && (
-        <div className="mt-2.5 h-1.5 w-full overflow-hidden rounded-full bg-slate-800">
+        <div className="mt-2.5 h-1.5 w-full overflow-hidden rounded-full bg-neutral-800">
           <div
             className={cn(
               'h-full rounded-full transition-all duration-500',
-              secondsLeft === 0 ? 'bg-emerald-400' : 'bg-sky-400'
+              secondsLeft === 0 ? 'bg-emerald-400' : 'bg-brand-400'
             )}
             style={{ width: `${secondsLeft === 0 ? 100 : progress}%` }}
           />

@@ -148,20 +148,20 @@ export function AddExerciseModal({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-end justify-center bg-slate-950/80 backdrop-blur-sm sm:items-center sm:p-4"
+      className="fixed inset-0 z-50 flex items-end justify-center bg-neutral-950/80 backdrop-blur-sm sm:items-center sm:p-4"
       role="dialog"
       aria-modal="true"
     >
-      <div className="max-h-[90dvh] w-full max-w-lg overflow-y-auto rounded-t-3xl border border-slate-800 bg-slate-900 p-5 shadow-2xl sm:rounded-3xl">
+      <div className="max-h-[90dvh] w-full max-w-lg overflow-y-auto rounded-t-3xl border border-neutral-800 bg-neutral-900 p-5 shadow-2xl sm:rounded-3xl">
         <div className="flex items-center justify-between">
-          <h2 className="text-lg font-bold text-slate-50">
+          <h2 className="font-display text-xl text-neutral-50">
             {isEditing ? 'Edit Exercise' : 'Add Exercise / Machine'}
           </h2>
           <button
             type="button"
             onClick={onClose}
             aria-label="Close modal"
-            className="rounded-full p-2 text-slate-400 hover:bg-slate-800 hover:text-slate-100"
+            className="rounded-full p-2 text-neutral-400 hover:bg-neutral-800 hover:text-neutral-100"
           >
             <X className="h-5 w-5" />
           </button>
@@ -169,7 +169,7 @@ export function AddExerciseModal({
 
         <form onSubmit={handleSubmit} className="mt-4 space-y-4">
           <div>
-            <label className="mb-1.5 block text-xs font-medium text-slate-300">
+            <label className="mb-1.5 block text-xs font-medium text-neutral-300">
               Exercise / Machine Name
             </label>
             <input
@@ -177,20 +177,20 @@ export function AddExerciseModal({
               value={name}
               onChange={(e) => setName(e.target.value)}
               placeholder="e.g. Hammer Strength Chest Press"
-              className="w-full rounded-xl border border-slate-700 bg-slate-950 px-3.5 py-2.5 text-sm text-slate-100 placeholder-slate-500 focus:border-sky-500 focus:outline-none"
+              className="w-full rounded-xl border border-neutral-700 bg-neutral-950 px-3.5 py-2.5 text-sm text-neutral-100 placeholder-neutral-500 focus:border-brand-500 focus:outline-none"
               autoFocus
             />
           </div>
 
           <div className="grid grid-cols-2 gap-3">
             <div>
-              <label className="mb-1.5 block text-xs font-medium text-slate-300">
+              <label className="mb-1.5 block text-xs font-medium text-neutral-300">
                 Category
               </label>
               <select
                 value={category}
                 onChange={(e) => setCategory(e.target.value)}
-                className="w-full rounded-xl border border-slate-700 bg-slate-950 px-3 py-2.5 text-sm text-slate-100 focus:border-sky-500 focus:outline-none"
+                className="w-full rounded-xl border border-neutral-700 bg-neutral-950 px-3 py-2.5 text-sm text-neutral-100 focus:border-brand-500 focus:outline-none"
               >
                 {EXERCISE_CATEGORIES.map((cat) => (
                   <option key={cat} value={cat}>
@@ -201,7 +201,7 @@ export function AddExerciseModal({
             </div>
 
             <div>
-              <label className="mb-1.5 block text-xs font-medium text-slate-300">
+              <label className="mb-1.5 block text-xs font-medium text-neutral-300">
                 Tracking Type
               </label>
               <select
@@ -209,7 +209,7 @@ export function AddExerciseModal({
                 onChange={(e) =>
                   handleTrackingChange(e.target.value as TrackingType)
                 }
-                className="w-full rounded-xl border border-slate-700 bg-slate-950 px-3 py-2.5 text-sm text-slate-100 focus:border-sky-500 focus:outline-none"
+                className="w-full rounded-xl border border-neutral-700 bg-neutral-950 px-3 py-2.5 text-sm text-neutral-100 focus:border-brand-500 focus:outline-none"
               >
                 {(
                   Object.entries(TRACKING_TYPE_LABELS) as [
@@ -227,7 +227,7 @@ export function AddExerciseModal({
 
           <div className="grid grid-cols-3 gap-3">
             <div>
-              <label className="mb-1.5 block text-xs font-medium text-slate-300">
+              <label className="mb-1.5 block text-xs font-medium text-neutral-300">
                 Target Sets
               </label>
               <input
@@ -237,12 +237,12 @@ export function AddExerciseModal({
                 max={10}
                 value={targetSets}
                 onChange={(e) => setTargetSets(e.target.value)}
-                className="w-full rounded-xl border border-slate-700 bg-slate-950 px-3 py-2.5 text-center text-sm font-semibold text-slate-100 focus:border-sky-500 focus:outline-none"
+                className="w-full rounded-xl border border-neutral-700 bg-neutral-950 px-3 py-2.5 text-center text-sm font-semibold text-neutral-100 focus:border-brand-500 focus:outline-none"
               />
             </div>
 
             <div>
-              <label className="mb-1.5 block text-xs font-medium text-slate-300">
+              <label className="mb-1.5 block text-xs font-medium text-neutral-300">
                 Min {unitLabel}
               </label>
               <input
@@ -251,12 +251,12 @@ export function AddExerciseModal({
                 min={1}
                 value={minReps}
                 onChange={(e) => setMinReps(e.target.value)}
-                className="w-full rounded-xl border border-slate-700 bg-slate-950 px-3 py-2.5 text-center text-sm font-semibold text-slate-100 focus:border-sky-500 focus:outline-none"
+                className="w-full rounded-xl border border-neutral-700 bg-neutral-950 px-3 py-2.5 text-center text-sm font-semibold text-neutral-100 focus:border-brand-500 focus:outline-none"
               />
             </div>
 
             <div>
-              <label className="mb-1.5 block text-xs font-medium text-slate-300">
+              <label className="mb-1.5 block text-xs font-medium text-neutral-300">
                 Max {unitLabel}
               </label>
               <input
@@ -265,13 +265,13 @@ export function AddExerciseModal({
                 min={1}
                 value={maxReps}
                 onChange={(e) => setMaxReps(e.target.value)}
-                className="w-full rounded-xl border border-slate-700 bg-slate-950 px-3 py-2.5 text-center text-sm font-semibold text-slate-100 focus:border-sky-500 focus:outline-none"
+                className="w-full rounded-xl border border-neutral-700 bg-neutral-950 px-3 py-2.5 text-center text-sm font-semibold text-neutral-100 focus:border-brand-500 focus:outline-none"
               />
             </div>
           </div>
 
           <div>
-            <label className="mb-1.5 block text-xs font-medium text-slate-300">
+            <label className="mb-1.5 block text-xs font-medium text-neutral-300">
               Weight Increment (kg) when you hit {targetSets || 3} ×{' '}
               {maxReps || 8}
             </label>
@@ -282,9 +282,9 @@ export function AddExerciseModal({
               min="0"
               value={incrementKg}
               onChange={(e) => setIncrementKg(e.target.value)}
-              className="w-full rounded-xl border border-slate-700 bg-slate-950 px-3.5 py-2.5 text-sm font-semibold text-slate-100 focus:border-sky-500 focus:outline-none"
+              className="w-full rounded-xl border border-neutral-700 bg-neutral-950 px-3.5 py-2.5 text-sm font-semibold text-neutral-100 focus:border-brand-500 focus:outline-none"
             />
-            <p className="mt-1 text-[11px] text-slate-400">
+            <p className="mt-1 text-[11px] text-neutral-400">
               Set to 0 for pure bodyweight / band-assisted / timed holds.
             </p>
           </div>
@@ -298,7 +298,7 @@ export function AddExerciseModal({
           <button
             type="submit"
             disabled={saving}
-            className="flex w-full items-center justify-center gap-2 rounded-2xl bg-sky-500 py-3 text-sm font-bold text-slate-950 transition hover:bg-sky-400 active:scale-[0.99] disabled:opacity-50"
+            className="flex w-full items-center justify-center gap-2 rounded-2xl bg-brand-500 py-3 text-sm font-bold text-neutral-950 transition hover:bg-brand-400 active:scale-[0.99] disabled:opacity-50"
           >
             {isEditing ? (
               <>

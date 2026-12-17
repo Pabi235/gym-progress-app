@@ -22,9 +22,9 @@ export function BottomNav() {
   return (
     <nav
       aria-label="Primary navigation"
-      className="fixed inset-x-0 bottom-0 z-40 border-t border-slate-800/90 bg-slate-950/95 backdrop-blur-md pb-safe"
+      className="fixed inset-x-0 bottom-0 z-40 border-t border-neutral-800/80 bg-black/95 backdrop-blur-md pb-safe"
     >
-      <div className="mx-auto grid max-w-lg grid-cols-4 px-2 pt-1.5">
+      <div className="mx-auto grid max-w-lg grid-cols-4">
         {NAV_ITEMS.map(({ href, label, icon: Icon }) => {
           const isActive =
             href === '/'
@@ -36,20 +36,20 @@ export function BottomNav() {
               key={href}
               href={href}
               className={cn(
-                'flex flex-col items-center justify-center gap-1 rounded-xl py-2 text-[11px] font-medium transition-colors active:scale-95',
+                'relative flex flex-col items-center justify-center gap-1.5 py-3 text-[11px] transition-colors active:scale-95',
                 isActive
-                  ? 'text-sky-400'
-                  : 'text-slate-400 hover:text-slate-200'
+                  ? 'font-semibold text-brand-500'
+                  : 'font-medium text-neutral-500 hover:text-neutral-300'
               )}
             >
-              <div
+              {/* Strava-style top tick instead of a filled pill */}
+              <span
                 className={cn(
-                  'flex h-8 w-12 items-center justify-center rounded-full transition-colors',
-                  isActive ? 'bg-sky-500/15' : 'bg-transparent'
+                  'absolute top-0 h-[2.5px] w-7 rounded-full transition-colors',
+                  isActive ? 'bg-brand-500' : 'bg-transparent'
                 )}
-              >
-                <Icon className="h-5 w-5" strokeWidth={isActive ? 2.4 : 1.9} />
-              </div>
+              />
+              <Icon className="h-5 w-5" strokeWidth={isActive ? 2.25 : 1.6} />
               <span>{label}</span>
             </Link>
           );

@@ -28,8 +28,8 @@ export function OverloadBanner({
           : 'Level Up Today',
     },
     ADD_REPS: {
-      container: 'border-sky-500/40 bg-sky-950/30',
-      badge: 'bg-sky-500/20 text-sky-300 border-sky-500/30',
+      container: 'border-brand-500/40 bg-brand-950/30',
+      badge: 'bg-brand-500/20 text-brand-300 border-brand-500/30',
       icon: Flame,
       label:
         mode === 'NEXT_SESSION_PREVIEW'
@@ -37,8 +37,8 @@ export function OverloadBanner({
           : "Today's Overload Target",
     },
     FIRST_SESSION: {
-      container: 'border-indigo-500/40 bg-indigo-950/30',
-      badge: 'bg-indigo-500/20 text-indigo-300 border-indigo-500/30',
+      container: 'border-neutral-700/70 bg-neutral-900/60',
+      badge: 'bg-neutral-800 text-neutral-300 border-neutral-700',
       icon: Sparkles,
       label: 'Baseline Session',
     },
@@ -68,18 +68,18 @@ export function OverloadBanner({
           <button
             type="button"
             onClick={onApplyTarget}
-            className="rounded-lg border border-slate-700 bg-slate-900/80 px-2.5 py-1 text-xs font-medium text-slate-200 transition hover:bg-slate-800 active:scale-95"
+            className="rounded-lg border border-neutral-700 bg-neutral-900/80 px-2.5 py-1 text-xs font-medium text-neutral-200 transition hover:bg-neutral-800 active:scale-95"
           >
             Fill Set
           </button>
         )}
       </div>
 
-      <h2 className="mt-2.5 text-base font-bold leading-snug text-slate-50">
+      <h2 className="mt-2.5 font-display text-lg leading-snug text-neutral-50">
         {recommendation.headline}
       </h2>
 
-      <p className="mt-1 text-xs leading-relaxed text-slate-300">
+      <p className="mt-1 text-xs leading-relaxed text-neutral-300">
         {recommendation.reasoning}
       </p>
 
@@ -99,8 +99,8 @@ export function OverloadBanner({
                 isDone
                   ? 'border-emerald-500/40 bg-emerald-500/15 text-emerald-300'
                   : isCurrent
-                    ? 'border-sky-400/60 bg-sky-500/20 text-sky-100 ring-1 ring-sky-400/30'
-                    : 'border-slate-700/80 bg-slate-900/70 text-slate-300'
+                    ? 'border-brand-400/60 bg-brand-500/20 text-brand-100 ring-1 ring-brand-400/30'
+                    : 'border-neutral-700/80 bg-neutral-900/70 text-neutral-300'
               )}
             >
               {isDone && <CheckCircle2 className="h-3.5 w-3.5 text-emerald-400" />}

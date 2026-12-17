@@ -144,12 +144,13 @@ export default function ExercisesPage() {
   return (
     <main className="space-y-4 px-4 pt-4">
       {/* Header */}
-      <header className="flex items-center justify-between gap-2">
+      <header className="flex items-start justify-between gap-2 pt-1">
         <div>
-          <h1 className="text-xl font-extrabold tracking-tight text-slate-50">
-            Exercise Progress
+          <p className="eyebrow">Progress</p>
+          <h1 className="mt-1 font-display text-[1.75rem] leading-none tracking-tight text-neutral-50">
+            Exercises
           </h1>
-          <p className="text-xs text-slate-400">
+          <p className="mt-1.5 text-xs text-neutral-400">
             Per-exercise overload trends &amp; PRs
           </p>
         </div>
@@ -159,10 +160,10 @@ export default function ExercisesPage() {
             setEditingExercise(null);
             setModalOpen(true);
           }}
-          className="inline-flex items-center gap-1 rounded-xl bg-sky-500 px-3 py-2 text-xs font-bold text-slate-950 transition hover:bg-sky-400 active:scale-95"
+          className="mt-0.5 inline-flex items-center gap-1 rounded-xl bg-brand-500 px-3 py-2 text-xs font-bold text-neutral-950 transition hover:bg-brand-400 active:scale-95"
         >
           <Plus className="h-4 w-4" />
-          Add Exercise
+          Add
         </button>
       </header>
 
@@ -188,8 +189,8 @@ export default function ExercisesPage() {
             className={cn(
               'shrink-0 rounded-full border px-3 py-1 text-xs font-semibold transition',
               selectedCategory === cat
-                ? 'border-sky-400 bg-sky-500 text-slate-950'
-                : 'border-slate-800 bg-slate-900 text-slate-300 hover:border-slate-700'
+                ? 'border-brand-400 bg-brand-500 text-neutral-950'
+                : 'border-neutral-800 bg-neutral-900 text-neutral-300 hover:border-neutral-700'
             )}
           >
             {cat}
@@ -198,15 +199,15 @@ export default function ExercisesPage() {
       </div>
 
       {/* Exercise Selector + Config Actions */}
-      <section className="space-y-3 rounded-2xl border border-slate-800 bg-slate-900/70 p-3.5">
+      <section className="space-y-3 rounded-2xl border border-neutral-800 bg-neutral-900/70 p-3.5">
         {loading ? (
-          <div className="h-11 animate-pulse rounded-xl bg-slate-800" />
+          <div className="h-11 animate-pulse rounded-xl bg-neutral-800" />
         ) : (
           <select
             aria-label="Choose exercise to inspect"
             value={selectedExerciseId}
             onChange={(e) => setSelectedExerciseId(e.target.value)}
-            className="w-full rounded-xl border border-slate-700 bg-slate-950 px-3 py-3 text-sm font-semibold text-slate-50 focus:border-sky-500 focus:outline-none"
+            className="w-full rounded-xl border border-neutral-700 bg-neutral-950 px-3 py-3 text-sm font-semibold text-neutral-50 focus:border-brand-500 focus:outline-none"
           >
             {filteredExercises.map((ex) => (
               <option key={ex.id} value={ex.id}>
@@ -217,12 +218,12 @@ export default function ExercisesPage() {
         )}
 
         {selectedExercise && (
-          <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-400">
+          <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-neutral-400">
             <div>
-              <span className="font-medium text-slate-300">
+              <span className="font-medium text-neutral-300">
                 {TRACKING_TYPE_LABELS[selectedExercise.tracking_type]}
               </span>
-              <span className="mx-1.5 text-slate-600">·</span>
+              <span className="mx-1.5 text-neutral-600">·</span>
               <span>
                 Target {selectedExercise.target_sets} ×{' '}
                 {selectedExercise.min_target_reps}–
@@ -239,7 +240,7 @@ export default function ExercisesPage() {
                   setEditingExercise(selectedExercise);
                   setModalOpen(true);
                 }}
-                className="inline-flex items-center gap-1 rounded-lg border border-slate-700 bg-slate-950 px-2.5 py-1 text-[11px] font-semibold text-slate-300 hover:text-slate-100"
+                className="inline-flex items-center gap-1 rounded-lg border border-neutral-700 bg-neutral-950 px-2.5 py-1 text-[11px] font-semibold text-neutral-300 hover:text-neutral-100"
               >
                 <Pencil className="h-3 w-3" />
                 Edit
@@ -247,7 +248,7 @@ export default function ExercisesPage() {
               <button
                 type="button"
                 onClick={handleArchiveExercise}
-                className="inline-flex items-center gap-1 rounded-lg border border-slate-800 bg-slate-950 px-2.5 py-1 text-[11px] font-semibold text-slate-400 hover:border-rose-500/40 hover:text-rose-300"
+                className="inline-flex items-center gap-1 rounded-lg border border-neutral-800 bg-neutral-950 px-2.5 py-1 text-[11px] font-semibold text-neutral-400 hover:border-rose-500/40 hover:text-rose-300"
               >
                 <Archive className="h-3 w-3" />
                 Archive
@@ -266,48 +267,48 @@ export default function ExercisesPage() {
       {/* Summary KPI Grid */}
       {selectedExercise && (
         <section className="grid grid-cols-2 gap-2.5">
-          <div className="rounded-2xl border border-slate-800 bg-slate-900 p-3.5">
-            <div className="flex items-center gap-1.5 text-[11px] font-medium text-slate-400">
+          <div className="rounded-2xl border border-neutral-800 bg-neutral-900 p-3.5">
+            <div className="flex items-center gap-1.5 text-[11px] font-medium text-neutral-400">
               <Trophy className="h-3.5 w-3.5 text-amber-400" />
               <span>PR Weight</span>
             </div>
-            <p className="mt-1 text-xl font-extrabold text-slate-50">
+            <p className="mt-1 text-xl font-extrabold text-neutral-50">
               {summary.prWeightKg > 0 ? `${summary.prWeightKg} kg` : 'BW'}
             </p>
           </div>
 
-          <div className="rounded-2xl border border-slate-800 bg-slate-900 p-3.5">
-            <div className="flex items-center gap-1.5 text-[11px] font-medium text-slate-400">
+          <div className="rounded-2xl border border-neutral-800 bg-neutral-900 p-3.5">
+            <div className="flex items-center gap-1.5 text-[11px] font-medium text-neutral-400">
               <Repeat className="h-3.5 w-3.5 text-emerald-400" />
               <span>{isTimed ? 'Best Hold' : 'Best Set Reps'}</span>
             </div>
-            <p className="mt-1 text-xl font-extrabold text-slate-50">
+            <p className="mt-1 text-xl font-extrabold text-neutral-50">
               {summary.prReps > 0
                 ? `${summary.prReps} ${isTimed ? 's' : 'reps'}`
                 : '—'}
             </p>
           </div>
 
-          <div className="rounded-2xl border border-slate-800 bg-slate-900 p-3.5">
-            <div className="flex items-center gap-1.5 text-[11px] font-medium text-slate-400">
+          <div className="rounded-2xl border border-neutral-800 bg-neutral-900 p-3.5">
+            <div className="flex items-center gap-1.5 text-[11px] font-medium text-neutral-400">
               <Activity className="h-3.5 w-3.5 text-violet-400" />
               <span>Est. Best 1RM</span>
             </div>
-            <p className="mt-1 text-xl font-extrabold text-slate-50">
+            <p className="mt-1 text-xl font-extrabold text-neutral-50">
               {summary.bestEstimated1RM > 0
                 ? `${summary.bestEstimated1RM} kg`
                 : '—'}
             </p>
           </div>
 
-          <div className="rounded-2xl border border-slate-800 bg-slate-900 p-3.5">
-            <div className="flex items-center gap-1.5 text-[11px] font-medium text-slate-400">
-              <Layers className="h-3.5 w-3.5 text-sky-400" />
+          <div className="rounded-2xl border border-neutral-800 bg-neutral-900 p-3.5">
+            <div className="flex items-center gap-1.5 text-[11px] font-medium text-neutral-400">
+              <Layers className="h-3.5 w-3.5 text-brand-400" />
               <span>Sessions / Sets</span>
             </div>
-            <p className="mt-1 text-xl font-extrabold text-slate-50">
+            <p className="mt-1 text-xl font-extrabold text-neutral-50">
               {summary.totalSessions}{' '}
-              <span className="text-xs font-medium text-slate-400">
+              <span className="text-xs font-medium text-neutral-400">
                 ({summary.totalSets} sets)
               </span>
             </p>
@@ -318,7 +319,7 @@ export default function ExercisesPage() {
       {/* Time-Series Charts */}
       {selectedExercise &&
         (loadingChart ? (
-          <div className="h-72 animate-pulse rounded-2xl bg-slate-900" />
+          <div className="h-72 animate-pulse rounded-2xl bg-neutral-900" />
         ) : (
           <ExerciseCharts
             data={sessionSeries}
@@ -329,30 +330,30 @@ export default function ExercisesPage() {
       {/* Session-by-Session History */}
       {sessionSeries.length > 0 && (
         <section className="space-y-2">
-          <h2 className="px-1 text-xs font-bold uppercase tracking-wider text-slate-400">
+          <h2 className="px-1 text-xs font-bold uppercase tracking-wider text-neutral-400">
             Session History
           </h2>
-          <div className="divide-y divide-slate-800/80 rounded-2xl border border-slate-800 bg-slate-900/70">
+          <div className="divide-y divide-neutral-800/80 rounded-2xl border border-neutral-800 bg-neutral-900/70">
             {[...sessionSeries].reverse().map((session) => (
               <div
                 key={session.logged_date}
                 className="flex items-center justify-between gap-3 px-4 py-3"
               >
                 <div className="min-w-0">
-                  <p className="text-xs font-bold text-slate-200">
+                  <p className="text-xs font-bold text-neutral-200">
                     {formatLongDate(session.logged_date)}
                   </p>
-                  <p className="mt-0.5 truncate font-mono text-[11px] text-slate-400">
+                  <p className="mt-0.5 truncate font-mono text-[11px] text-neutral-400">
                     {session.sets_summary}
                   </p>
                 </div>
                 <div className="shrink-0 text-right">
-                  <p className="text-xs font-bold text-sky-400">
+                  <p className="text-xs font-bold text-brand-400">
                     {session.max_weight_kg > 0
                       ? `${session.max_weight_kg} kg`
                       : `${session.best_set_reps} ${isTimed ? 's' : 'reps'}`}
                   </p>
-                  <p className="text-[10px] text-slate-500">
+                  <p className="text-[10px] text-neutral-500">
                     {session.total_sets} sets · {session.total_reps}{' '}
                     {isTimed ? 's' : 'reps'}
                   </p>
